@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coming Soon</title>
+  <link rel="stylesheet" href="coming-soon.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="w-full max-w-md mx-auto px-4">
+    <div class="text-center coming-soon-container">
+      <h1 class="coming-soon-title text-4xl font-extrabold text-gray-900 mb-2">Coming Soon</h1>
+      <p class="coming-soon-desc text-lg text-gray-500 mb-8">This part of our website is under construction.</p>
+      <form class="coming-soon-form flex items-center border-b border-gray-400 pb-2 mb-2 max-w-xs mx-auto">
+        <input
+          type="email"
+          class="coming-soon-input flex-1 bg-transparent border-none text-gray-700 mr-3 py-1 px-2 leading-tight focus:outline-none"
+          placeholder="Enter your email"
+        />
+        <button
+          class="coming-soon-btn bg-cyan-500 hover:bg-cyan-700 text-white text-sm py-2 px-4 rounded"
+          type="submit"
+        >
+          Submit
+        </button>
+      </form>
+      <p class="coming-soon-note text-xs text-gray-500 mt-2" id="mailing-list-note">Join our mailing list!</p>
+      <a href="landing.html" class="back-home-btn">Back to CAVIAIR Home</a>
+    </div>
+  </div>
+  <script>
+    document.querySelector('.coming-soon-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const emailInput = document.querySelector('.coming-soon-input');
+      const note = document.getElementById('mailing-list-note');
+      const email = emailInput.value.trim();
+      
+      if (!email) {
+        note.textContent = "Please enter your email address.";
+        note.style.color = "#e53935"; 
+        return;
+      }
+
+      note.style.color = "";
+
+      // placeholder for email submission logic 
+      note.textContent = "Thank you! You're on the list.";
+    });
+  </script>
+</body>
+</html>
